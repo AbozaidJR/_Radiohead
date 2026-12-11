@@ -113,3 +113,95 @@ footer p{font-size:10px;margin:0}.back-top{font-size:9px;color:var(--ink)}
     object-fit: cover;
     display: block;
 }
+
+/* BACK TO TOP BUTTON */
+
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+#backToTop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#backToTop:hover {
+    transform: translateY(-5px);
+}
+
+/* TIMELINE DESIGN */
+
+.timeline {
+    padding: 90px 0;
+    border-top: 1px solid var(--line);
+}
+
+.timeline h2 {
+    margin-bottom: 45px;
+}
+
+.timeline-item {
+    border-top: 1px solid var(--line);
+    padding: 25px 0;
+    display: grid;
+    grid-template-columns: 100px 1fr 1.5fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.timeline-item span {
+    color: var(--accent);
+    font-family: var(--mono);
+}
+
+.timeline-item h3 {
+    margin: 0;
+    font: 500 24px var(--display);
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* SEARCH DESIGN */
+
+#songSearch {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 10px;
+    font: 11px var(--mono);
+    max-width: 210px;
+    width: 100%;
+}
+
+#songSearch:focus {
+    outline: 1px solid var(--accent);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:620px) {
+    .timeline-item {
+        grid-template-columns: 65px 1fr;
+    }
+
+    .timeline-item p {
+        grid-column: 2;
+    }
+}

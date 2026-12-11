@@ -147,3 +147,35 @@ themeToggle.addEventListener("click",()=>{
 });
 renderTracks();
 visualizer.classList.add("paused");
+
+// SONG SEARCH FEATURE
+const songSearch = document.getElementById("songSearch");
+
+songSearch.addEventListener("input", function() {
+    const search = this.value.toLowerCase();
+
+    document.querySelectorAll(".track-row").forEach(row => {
+        const songName = row
+            .querySelector(".track-name")
+            .textContent.toLowerCase();
+
+        row.style.display = songName.includes(search)
+            ? "grid"
+            : "none";
+    });
+});
+
+// BACK TO TOP FUNCTION
+
+const topButton = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+    topButton.classList.toggle("show", window.scrollY > 400);
+});
+
+topButton.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
